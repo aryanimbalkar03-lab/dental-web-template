@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-headline: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Claude-inspired elegant high-end dental palette */
+  --color-primary: #143626; /* Premium clinical deep forest green */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #edf5f1;
+  --color-on-primary-container: #143626;
+
+  --color-secondary: #22573e; /* Mid forest green */
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e3ede8;
+  --color-on-secondary-container: #1b4733;
+  --color-secondary-fixed: #e3ede8;
+  --color-secondary-fixed-dim: #cbdcd1;
+
+  --color-background: #FAF8F5; /* Claude-like iconic soft warm cream/beige */
+  --color-on-background: #191816; /* Soft warm rich charcoal/black */
+
+  --color-surface: #FAF8F5;
+  --color-on-surface: #191816;
+  --color-on-surface-variant: #4a4642; /* Soft warm grey */
+  --color-surface-variant: #e5dfd5; /* Border warm grey */
+  
+  --color-surface-container: #F3EFEA; /* Soft sand card divider */
+  --color-surface-container-low: #F6F3EE;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #EAE5DC;
+  --color-surface-container-highest: #E2DED5;
+
+  --color-outline: #7c766e;
+  --color-outline-variant: #dfd9ce;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+}
+
+/* Core effects & custom animations matching the design system */
+.pulse-effect {
+  box-shadow: 0 0 0 0 rgba(42, 107, 44, 0.4);
+  animation: pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 20px rgba(42, 107, 44, 0);
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.scanning-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(42, 107, 44, 0.8), transparent);
+  box-shadow: 0 2px 12px rgba(42, 107, 44, 0.6);
+  animation: scan-line 2.5s ease-in-out infinite;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Custom scrollbars and generic helpers */
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+.hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-150%) skewX(-15deg); }
+  100% { transform: translateX(150%) skewX(-15deg); }
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(172, 244, 164, 0.25), transparent);
+  animation: shimmer 3s infinite linear;
+  pointer-events: none;
+  z-index: 5;
+}
