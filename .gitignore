@@ -1,8 +1,48 @@
+```
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
+
+# Dependencies
 node_modules/
-build/
+venv/
+.venv/
+.env
+.env.local
+.env.*
+
+# Build directories
 dist/
+build/
+target/
+.coverage
 coverage/
-.DS_Store
+htmlcov/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Logs
 *.log
-.env*
-!.env.example
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Caches
+.mypy_cache/
+.pytest_cache/
+.gradle/
+```
